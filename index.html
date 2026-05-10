@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waqar Ahmad — IT Support & Python Developer</title>
+  <meta name="description" content="Waqar Ahmad — BSCS Graduate. IT Support Specialist, Python Developer, and Web Technologies enthusiast based in Faisalabad, Pakistan. Available for remote & on-site roles." />
+  <meta name="keywords" content="Waqar Ahmad, IT Support, Python Developer, Web Developer, BSCS, Faisalabad, Pakistan, Hire, Fresher, Entry Level" />
+  <meta name="author" content="Waqar Ahmad" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Waqar Ahmad — IT Support & Python Developer" />
+  <meta property="og:description" content="BSCS Graduate. IT Support Specialist | Python Developer | Web Technologies. Available for remote & on-site roles." />
+  <meta property="og:url" content="https://waqarmirza22.github.io/waqar-portfolio" />
+  <meta property="og:type" content="website" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --bg:        #0A0C0F;
+      --surface:   #111418;
+      --surface2:  #181C22;
+      --border:    rgba(255,255,255,0.07);
+      --border2:   rgba(255,255,255,0.12);
+      --text:      #E8EDF2;
+      --muted:     #7A8694;
+      --muted2:    #4E5764;
+      --accent:    #3B82F6;
+      --accent-dim:#1D4ED8;
+      --accent-glow: rgba(59,130,246,0.18);
+      --green:     #22C55E;
+      --green-dim: rgba(34,197,94,0.12);
+      --tag-bg:    rgba(59,130,246,0.10);
+      --radius:    10px;
+      --radius-lg: 16px;
+      --font:      'DM Sans', sans-serif;
+      --mono:      'DM Mono', monospace;
+      --transition: 180ms cubic-bezier(0.4,0,0.2,1);
+      --shadow:    0 4px 24px rgba(0,0,0,0.45);
+      --shadow-card: 0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 4px; }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: 96px 0; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,12,15,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex;
+      align-items: center;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 16px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 7px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover { background: var(--accent-dim); transform: translateY(-1px); }
+    .nav-ham { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .nav-ham span { display: block; width: 22px; height: 2px; background: var(--muted); border-radius: 2px; transition: var(--transition); }
+
+    /* Mobile nav */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 15px;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--text); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      padding-top: 140px;
+      padding-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 500px;
+      background: radial-gradient(ellipse at center, rgba(59,130,246,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid rgba(34,197,94,0.2);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero-name {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .hero-name .accent { color: var(--accent); }
+    .hero-role {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 20px;
+      letter-spacing: 0.01em;
+    }
+    .hero-role strong { color: var(--text); font-weight: 500; }
+    .hero-statement {
+      font-size: clamp(1rem, 1.8vw, 1.08rem);
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: 8px;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dim); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.28); }
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border2);
+    }
+    .btn-secondary:hover { background: var(--surface); transform: translateY(-2px); border-color: rgba(255,255,255,0.18); }
+    .btn-whatsapp {
+      background: #22C55E;
+      color: #fff;
+    }
+    .btn-whatsapp:hover { background: #16A34A; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,197,94,0.25); }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Trust strip */
+    .trust-strip {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 24px;
+      flex: 1;
+      min-width: 200px;
+      border-right: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+    .trust-item strong { color: var(--text); font-weight: 500; }
+
+    /* ============================================================
+       SKILLS
+    ============================================================ */
+    #skills { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .skill-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .skill-card-icon {
+      width: 40px; height: 40px;
+      background: var(--tag-bg);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+    .skill-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .tag:hover { color: var(--text); border-color: var(--border2); }
+    .tag.accent { background: var(--tag-bg); border-color: rgba(59,130,246,0.2); color: var(--accent); }
+
+    /* ============================================================
+       PROJECTS
+    ============================================================ */
+    #projects { background: var(--bg); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .project-card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: var(--shadow-card); }
+    .project-card:hover::before { opacity: 1; }
+    .project-card.featured {
+      border-color: rgba(59,130,246,0.2);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(59,130,246,0.04) 100%);
+    }
+    .project-card.featured::before { opacity: 1; }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .project-type {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--tag-bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .project-type.green { color: var(--green); background: var(--green-dim); border-color: rgba(34,197,94,0.2); }
+    .project-type.amber { color: #F59E0B; background: rgba(245,158,11,0.10); border-color: rgba(245,158,11,0.2); }
+    .star { font-size: 12px; color: #F59E0B; }
+    .project-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .project-bullets {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .project-bullets li {
+      font-size: 13px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.55;
+    }
+    .project-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+    .project-links {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border2);
+      color: var(--text);
+      background: var(--surface2);
+      transition: all var(--transition);
+    }
+    .link-btn:hover { background: var(--surface); border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+    .link-btn svg { width: 13px; height: 13px; }
+
+    /* ============================================================
+       EXPERIENCE
+    ============================================================ */
+    #experience { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px; top: 16px; bottom: 16px;
+      width: 1px;
+      background: var(--border);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 28px;
+      padding-bottom: 48px;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+      z-index: 1;
+    }
+    .timeline-dot::after { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+    .timeline-content {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      flex: 1;
+      transition: border-color var(--transition);
+    }
+    .timeline-content:hover { border-color: var(--border2); }
+    .timeline-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .timeline-period {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted2);
+      background: var(--surface2);
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+    }
+    .timeline-org {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .timeline-points {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .timeline-points li {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .timeline-points li::before { content: '↗'; position: absolute; left: 0; color: var(--accent); font-size: 12px; }
+
+    /* ============================================================
+       EDUCATION
+    ============================================================ */
+    #education { background: var(--bg); }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .edu-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .edu-card.primary {
+      border-color: rgba(59,130,246,0.2);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(59,130,246,0.04) 100%);
+    }
+    .edu-level {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .edu-degree {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .edu-inst {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .edu-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .edu-year {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted2);
+    }
+    .edu-cgpa {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      background: var(--green-dim);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .edu-fyp {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .edu-fyp strong { color: var(--text); font-weight: 500; }
+
+    /* ============================================================
+       CTA SECTION
+    ============================================================ */
+    #cta {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .cta-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .cta-wrap .section-label { display: inline-block; }
+    .cta-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+    .cta-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .cta-status {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border: 1px solid var(--border2);
+      border-radius: 100px;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .status-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { background: var(--bg); border-top: 1px solid var(--border); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .contact-info p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+    .contact-link:hover { border-color: var(--border2); transform: translateX(4px); }
+    .contact-link-icon {
+      width: 36px; height: 36px;
+      background: var(--tag-bg);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-link-icon svg { width: 16px; height: 16px; color: var(--accent); }
+    .contact-link-body { flex: 1; }
+    .contact-link-label { font-size: 11px; color: var(--muted2); font-family: var(--mono); margin-bottom: 2px; }
+    .contact-link-value { font-size: 13.5px; color: var(--text); font-weight: 500; }
+    .contact-link-arrow { color: var(--muted2); font-size: 16px; }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .contact-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .contact-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .contact-card .btn { width: 100%; justify-content: center; margin-bottom: 12px; }
+    .response-note {
+      font-size: 12px;
+      color: var(--muted2);
+      text-align: center;
+      font-family: var(--mono);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12.5px; color: var(--muted2); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 12px; color: var(--muted2); }
+
+    /* ============================================================
+       REVEAL ANIMATION
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+      .container { padding: 0 18px; }
+      .nav-links { display: none; }
+      .nav-ham { display: flex; }
+      .trust-item { min-width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .trust-item:last-child { border-bottom: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .hero-actions { gap: 10px; }
+      .btn { padding: 10px 18px; font-size: 13.5px; }
+      .timeline::before { left: 11px; }
+    }
+    @media (max-width: 480px) {
+      .hero-name { font-size: 2.2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Home"><span>waqar</span>.dev</a>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/923216708068" target="_blank" rel="noopener" class="btn nav-cta">Hire Me →</a>
+    </div>
+    <button class="nav-ham" id="hamBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/923216708068" target="_blank" rel="noopener" class="btn btn-whatsapp" style="justify-content:center;">WhatsApp →</a>
+</div>
+
+<!-- ============================================================ HERO -->
+<main>
+<section id="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-badge" role="status">Available for New Opportunities</div>
+    <h1 class="hero-name reveal">
+      Waqar<br><span class="accent">Ahmad.</span>
+    </h1>
+    <p class="hero-role reveal reveal-delay-1">
+      <strong>IT Support Specialist</strong> &nbsp;·&nbsp; <strong>Python Developer</strong> &nbsp;·&nbsp; <strong>Web Technologies</strong>
+    </p>
+    <p class="hero-statement reveal reveal-delay-2">
+      BSCS Graduate with hands-on experience building Python automation tools, web applications, and delivering technical support. I solve real problems with clean code and clear thinking.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#projects" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h8M4 18h16"/></svg>
+        View Projects
+      </a>
+      <a href="https://waqarmirza22.github.io/waqar-portfolio" target="_blank" rel="noopener" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Download CV
+      </a>
+      <a href="https://wa.me/923216708068" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="trust-strip reveal reveal-delay-4">
+      <div class="trust-item">
+        <div class="dot"></div>
+        <span><strong>Available Now</strong> — IT Support &amp; Python Roles</span>
+      </div>
+      <div class="trust-item">
+        <div class="dot"></div>
+        <span><strong>Open to</strong> Remote &amp; On-site Opportunities</span>
+      </div>
+      <div class="trust-item">
+        <div class="dot"></div>
+        <span><strong>GitHub &amp; Portfolio</strong> Verified &amp; Live</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SKILLS -->
+<section id="skills" aria-labelledby="skills-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Technical Profile</p>
+      <h2 class="section-title" id="skills-heading">Skills &amp; Toolset</h2>
+      <p class="section-sub">A focused set of proven technical skills — built through real projects, academic study, and hands-on practice.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-icon" aria-hidden="true">🐍</div>
+        <h3>Programming</h3>
+        <div class="skill-tags">
+          <span class="tag accent">Python</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Scripting</span>
+          <span class="tag">File Handling</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">DOM Logic</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-icon" aria-hidden="true">🖥️</div>
+        <h3>IT Support</h3>
+        <div class="skill-tags">
+          <span class="tag accent">Windows Troubleshooting</span>
+          <span class="tag">Software Installation</span>
+          <span class="tag">Configuration</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">DNS</span>
+          <span class="tag">Networking Basics</span>
+          <span class="tag">User Support</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-icon" aria-hidden="true">🛠️</div>
+        <h3>Tools &amp; Workflow</h3>
+        <div class="skill-tags">
+          <span class="tag accent">Git</span>
+          <span class="tag accent">GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">MS Office Suite</span>
+          <span class="tag">GitHub Pages</span>
+          <span class="tag">Debugging</span>
+          <span class="tag">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROJECTS -->
+<section id="projects" aria-labelledby="projects-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Proof of Work</p>
+      <h2 class="section-title" id="projects-heading">Projects</h2>
+      <p class="section-sub">Real things I built — not mock-ups or tutorials. Each one solves a genuine problem.</p>
+    </div>
+    <div class="projects-grid">
+
+      <!-- FYP: Featured -->
+      <div class="project-card featured reveal">
+        <div class="project-meta">
+          <span class="project-type">Accessibility Solution</span>
+          <span class="star" aria-label="Final Year Project">⭐ FYP</span>
+        </div>
+        <h3>Audio to Sign Language Converter</h3>
+        <p class="project-desc">A web-based accessibility system that converts spoken audio input into sign language representations — built to bridge communication gaps for the hearing-impaired community.</p>
+        <ul class="project-bullets" aria-label="Impact points">
+          <li>Addresses a real-world accessibility gap for hearing-impaired users</li>
+          <li>Python-powered backend with a functional web frontend interface</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tag accent">Python</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Speech Recognition</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/waqarmirza22" target="_blank" rel="noopener" class="link-btn" aria-label="View source on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://waqarmirza22.github.io/waqar-portfolio" target="_blank" rel="noopener" class="link-btn" aria-label="View live demo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            Live Demo
+          </a>
+        </div>
+      </div>
+
+      <!-- Python File Organizer -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-meta">
+          <span class="project-type green">Automation Tool</span>
+        </div>
+        <h3>Python File Organizer</h3>
+        <p class="project-desc">A Python automation script that automatically sorts and organizes files in any directory by type, extension, and date — eliminating manual file management.</p>
+        <ul class="project-bullets">
+          <li>Automates repetitive file sorting tasks, saving hours of manual work</li>
+          <li>Demonstrates Python scripting, os module usage, and file I/O handling</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tag accent">Python</span>
+          <span class="tag">os Module</span>
+          <span class="tag">File I/O</span>
+          <span class="tag">Automation</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/waqarmirza22" target="_blank" rel="noopener" class="link-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Student Management System -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-meta">
+          <span class="project-type amber">System Design Project</span>
+        </div>
+        <h3>Student Management System</h3>
+        <p class="project-desc">A full CRUD application for managing student records — add, view, update, and delete student data with a clean interface and persistent data handling.</p>
+        <ul class="project-bullets">
+          <li>Implements complete CRUD logic demonstrating backend data management skills</li>
+          <li>Clean structured codebase following software design principles</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tag accent">Python</span>
+          <span class="tag">CRUD</span>
+          <span class="tag">Data Management</span>
+          <span class="tag">System Design</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/waqarmirza22" target="_blank" rel="noopener" class="link-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- To-Do List -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-meta">
+          <span class="project-type">Web Application</span>
+        </div>
+        <h3>To-Do List Web App</h3>
+        <p class="project-desc">A clean, responsive task management web application built with vanilla HTML, CSS, and JavaScript — featuring add, complete, and delete task functionality.</p>
+        <ul class="project-bullets">
+          <li>Demonstrates frontend fundamentals: DOM manipulation, events, local state</li>
+          <li>Fully responsive, zero-dependency, clean UI design</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tag accent">HTML5</span>
+          <span class="tag accent">CSS3</span>
+          <span class="tag accent">JavaScript</span>
+          <span class="tag">DOM API</span>
+          <span class="tag">Responsive</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/waqarmirza22" target="_blank" rel="noopener" class="link-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Portfolio Website -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-meta">
+          <span class="project-type green">Live Deployment</span>
+        </div>
+        <h3>Personal Portfolio Website</h3>
+        <p class="project-desc">This portfolio — a production-grade developer brand site built from scratch with pure HTML/CSS/JS, deployed live on GitHub Pages.</p>
+        <ul class="project-bullets">
+          <li>Built with semantic HTML, modular CSS, and vanilla JS — zero frameworks</li>
+          <li>SEO-optimized, mobile-first, and deployed via GitHub Pages CI/CD workflow</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tag accent">HTML5</span>
+          <span class="tag accent">CSS3</span>
+          <span class="tag accent">JavaScript</span>
+          <span class="tag">GitHub Pages</span>
+          <span class="tag">SEO</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/waqarmirza22" target="_blank" rel="noopener" class="link-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://waqarmirza22.github.io/waqar-portfolio" target="_blank" rel="noopener" class="link-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            Live
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EXPERIENCE -->
+<section id="experience" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Work History</p>
+      <h2 class="section-title" id="experience-heading">Experience</h2>
+      <p class="section-sub">Real-world roles where I applied technical skills and delivered results.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <span class="timeline-title">Freelance / Self-Directed Developer</span>
+            <span class="timeline-period">2022 — Present</span>
+          </div>
+          <div class="timeline-org">Independent · Remote</div>
+          <ul class="timeline-points">
+            <li>Built Python automation scripts and file management tools for real-use cases</li>
+            <li>Developed frontend web applications using HTML, CSS, and JavaScript</li>
+            <li>Practiced structured debugging and systematic troubleshooting on live projects</li>
+            <li>Managed version control with Git &amp; GitHub throughout full development lifecycle</li>
+            <li>Followed build → test → improve methodology on every project</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <span class="timeline-title">Computer Science Tutor</span>
+            <span class="timeline-period">2020 — 2023</span>
+          </div>
+          <div class="timeline-org">Private Instruction · Faisalabad, Pakistan</div>
+          <ul class="timeline-points">
+            <li>Taught programming logic and CS fundamentals to students at multiple levels</li>
+            <li>Provided hands-on IT support including system setup and troubleshooting</li>
+            <li>Delivered MS Office and practical system usage training</li>
+            <li>Improved student problem-solving ability through structured practice sessions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EDUCATION -->
+<section id="education" aria-labelledby="education-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Academic Background</p>
+      <h2 class="section-title" id="education-heading">Education</h2>
+      <p class="section-sub">Formal CS training backed by strong academic performance and a real-world final year project.</p>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card primary reveal">
+        <div class="edu-level">Bachelor's Degree</div>
+        <div class="edu-degree">BS Computer Science</div>
+        <div class="edu-inst">The Tips College Faisalabad<br><small style="color:var(--muted2)">Affiliated with GCU Faisalabad</small></div>
+        <div class="edu-meta">
+          <span class="edu-year">2019 — 2023</span>
+          <span class="edu-cgpa">CGPA 3.54 / 4.00</span>
+        </div>
+        <div class="edu-fyp">
+          <strong>Final Year Project:</strong> Audio to Sign Language Converter Web Application — Python-based accessibility system solving real-world communication barriers.
+        </div>
+      </div>
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-level">Intermediate</div>
+        <div class="edu-degree">ICS (Pre-Engineering)</div>
+        <div class="edu-inst">Punjab College Faisalabad</div>
+        <div class="edu-meta">
+          <span class="edu-year">2017 — 2019</span>
+        </div>
+      </div>
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-level">Secondary</div>
+        <div class="edu-degree">Matriculation</div>
+        <div class="edu-inst">Anmol Public High School<br><small style="color:var(--muted2)">BISE Faisalabad</small></div>
+        <div class="edu-meta">
+          <span class="edu-year">2015 — 2017</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CTA -->
+<section id="cta" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-wrap">
+      <p class="section-label reveal">Open to Work</p>
+      <h2 class="cta-title reveal" id="cta-heading">Let's Build Something Together</h2>
+      <p class="cta-sub reveal reveal-delay-1">I'm immediately available for IT Support, Python Development, and Web Development roles — remote or on-site. Let's connect and create something that matters.</p>
+      <div class="cta-status reveal reveal-delay-2">
+        <span class="status-pill"><span class="dot"></span> Open · IT Support Roles</span>
+        <span class="status-pill"><span class="dot"></span> Open · Python / Web Dev</span>
+        <span class="status-pill"><span class="dot"></span> Immediate Availability</span>
+      </div>
+      <div class="cta-buttons reveal reveal-delay-3">
+        <a href="https://wa.me/923216708068" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Message on WhatsApp
+        </a>
+        <a href="mailto:waqar.mirza22101325@gmail.com" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Send Email
+        </a>
+        <a href="https://waqarmirza22.github.io/waqar-portfolio" target="_blank" rel="noopener" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title" id="contact-heading">Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2>Ready to hire or explore?<br>Let's talk.</h2>
+        <p>I respond within 24 hours. Fastest response via WhatsApp. Open to all serious inquiries about IT Support, Python, and Web Development roles.</p>
+        <div class="contact-links">
+          <a href="mailto:waqar.mirza22101325@gmail.com" class="contact-link" aria-label="Email Waqar Ahmad">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-link-body">
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">waqar.mirza22101325@gmail.com</div>
+            </div>
+            <span class="contact-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://wa.me/923216708068" target="_blank" rel="noopener" class="contact-link" aria-label="Message Waqar on WhatsApp">
+            <div class="contact-link-icon" style="background:var(--green-dim)">
+              <svg viewBox="0 0 24 24" fill="#22C55E" style="width:16px;height:16px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div class="contact-link-body">
+              <div class="contact-link-label">WhatsApp</div>
+              <div class="contact-link-value">+92 321 670 8068</div>
+            </div>
+            <span class="contact-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/waqarmirza22/" target="_blank" rel="noopener" class="contact-link" aria-label="View Waqar on LinkedIn">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <div class="contact-link-body">
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">linkedin.com/in/waqarmirza22</div>
+            </div>
+            <span class="contact-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/waqarmirza22" target="_blank" rel="noopener" class="contact-link" aria-label="View Waqar on GitHub">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </div>
+            <div class="contact-link-body">
+              <div class="contact-link-label">GitHub</div>
+              <div class="contact-link-value">github.com/waqarmirza22</div>
+            </div>
+            <span class="contact-link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-card reveal reveal-delay-2">
+        <h3>Download My CV</h3>
+        <p>Get the PDF version of my complete profile — ready to forward to your hiring team.</p>
+        <a href="https://waqarmirza22.github.io/waqar-portfolio" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download CV (PDF)
+        </a>
+        <a href="https://wa.me/923216708068" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <p class="response-note">⚡ Typical response time: under 24 hours</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================ FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo"><span>waqar</span>.dev · Faisalabad, Pakistan</div>
+      <div class="footer-links">
+        <a href="https://github.com/waqarmirza22" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/waqarmirza22/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/923216708068" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:waqar.mirza22101325@gmail.com">Email</a>
+      </div>
+      <div class="footer-copy">© 2026 Waqar Ahmad · Built with purpose.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Mobile menu toggle ----
+  const hamBtn = document.getElementById('hamBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamBtn.setAttribute('aria-expanded', 'false');
+  }
+  hamBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamBtn.setAttribute('aria-expanded', isOpen);
+  });
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ---- Nav active link highlight ----
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 80) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
